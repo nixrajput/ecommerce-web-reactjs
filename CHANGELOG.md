@@ -19,6 +19,7 @@ All notable changes to the E-commerce Website are listed here, newest first. Ver
 
 ## 1.2.0
 
+- **Changed:** the variable `REACT_APP_BASE_API_URL` is now `VITE_BASE_API_URL`.
 - Upgrade the dependencies and move from Create React App to Vite.
 
 ## 1.1.1

@@ -10,7 +10,7 @@
 | `src/api/apiClient.js` | The only code that calls the API |
 | `src/redux/` | Actions, reducers, constants and the store |
 | `src/components/modules/<area>/` | The pages. Each `index.jsx` holds the routes of its area |
-| `src/components/route/index.jsx` | `ProtectedRoute`, which sends visitors without a login to the login page |
+| `src/components/route/index.jsx` | `ProtectedRoute`, which sends visitors without a login to the login page. Known bug: on the first page of a visit without a login, `loading` in the user state is not set, so the page shows the loader and never redirects |
 | `src/components/helpers/redirect.js` | Checks the `?redirect=` target after a login |
 
 ## Commands
@@ -37,7 +37,7 @@ Run lint, build and test before you call a change done. CI runs the same three. 
 
 ## Things that are easy to break
 
-- **The totals must match the API.** `src/modules/order/pricing.js` in `ecommerce-api-nodejs` has the same calculation, and the API refuses an order if the paid amount differs. If you change one, change both.
+- **The totals must match the API.** `src/modules/order/pricing.js` in `ecommerce-api-nodejs` has the same calculation, and the API refuses an order if the paid amount differs. If you change one, change both. Known bug: the cart page (`src/components/modules/cart/my-cart/index.jsx`) has its own calculation with a discount, so it can show a different total than the checkout.
 - **`react-alert` and `react-material-ui-carousel` are old.** Their peer ranges stop before React 19, so pnpm prints a warning and npm needs `--legacy-peer-deps`. `src/index.jsx` passes `AlertProvider.defaultProps` by hand, because React 19 ignores them. Keep that line.
 - **Update `@stripe/stripe-js` and `@stripe/react-stripe-js` together**, and test the payment page.
 - **A merge to `master` deploys.** Vercel puts every merge into production.
