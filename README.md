@@ -75,10 +75,10 @@ You need to have the following software installed on your computer:
 
 4. Install the project dependencies:
 
-   If you're using npm:
+   If you're using npm (two old packages do not list React 19 yet, so npm needs the flag):
 
    ```bash
-   npm install
+   npm install --legacy-peer-deps
    ```
 
    If you're using pnpm:
@@ -153,4 +153,4 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 [repo]: https://github.com/nixrajput/ecommerce-web-reactjs
 [issues]: https://github.com/nixrajput/ecommerce-web-reactjs/issues
 [pulls]: https://github.com/nixrajput/ecommerce-web-reactjs/pulls
-[license]: https://github.com/nixrajput/ecommerce-web-reactjs/blob/master/LICENSE.md
+[license]: https://github.com/nixrajput/ecommerce-web-reactjs/blob/master/LICENSE
