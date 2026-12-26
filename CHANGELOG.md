@@ -7,6 +7,7 @@ All notable changes to the E-commerce Website are listed here, newest first. Ver
 - Fix the known vulnerabilities in `axios`, `cross-spawn` and `minimatch`.
 - Update the Stripe, chart, table and router packages, and Vite. The shop looks and works the same as before.
 - Correct the `npm install` command in the README.
+- Correct the license in `package.json` to MIT, as in `LICENSE`.
 
 ## 1.2.2
 
